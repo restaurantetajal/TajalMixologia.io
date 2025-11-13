@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Subir fotos - Tajal</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;padding:16px}
+    img.preview{max-width:150px;margin:8px}
+  </style>
+</head>
+<body>
+  <h1>Subir fotos</h1>
+  <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" id="photos" name="photos" accept="image/*" multiple required>
+    <button type="submit">Subir</button>
+  </form>
+  <p><a href="/gallery" target="_blank">Ver galería</a></p>
+  <div id="previews"></div>
+
+  <script>
+    const input = document.getElementById('photos');
+    const previews = document.getElementById('previews');
+    input.addEventListener('change', () => {
+      previews.innerHTML = '';
+      Array.from(input.files).forEach(file => {
+        const url = URL.createObjectURL(file);
+        const img = document.createElement('img');
+        img.src = url;
+        img.className = 'preview';
+        previews.appendChild(img);
+      });
+    });
+  </script>
+</body>
+</html>
